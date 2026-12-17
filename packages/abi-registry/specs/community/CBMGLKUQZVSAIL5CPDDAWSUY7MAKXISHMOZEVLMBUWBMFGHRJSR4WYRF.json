@@ -1,0 +1,171 @@
+{
+  "contractId": "CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF",
+  "description": "RedStone push price oracle contract on Stellar mainnet implementing the SEP-40 price feed interface (lastprice, price, prices) for supported Stellar assets.",
+  "events": [],
+  "functions": [
+    { "name": "base", "params": [], "returns": { "name": "Asset", "type": "named" } },
+    {
+      "name": "price",
+      "params": [
+        { "name": "asset", "type": { "name": "Asset", "type": "named" } },
+        { "name": "timestamp", "type": "u64" }
+      ],
+      "returns": { "inner": { "name": "Sep40PriceData", "type": "named" }, "type": "option" }
+    },
+    {
+      "name": "assets",
+      "params": [],
+      "returns": { "item": { "name": "Asset", "type": "named" }, "type": "vec" }
+    },
+    {
+      "name": "prices",
+      "params": [
+        { "name": "asset", "type": { "name": "Asset", "type": "named" } },
+        { "name": "records", "type": "u32" }
+      ],
+      "returns": {
+        "inner": { "item": { "name": "Sep40PriceData", "type": "named" }, "type": "vec" },
+        "type": "option"
+      }
+    },
+    {
+      "name": "upgrade",
+      "params": [{ "name": "new_wasm_hash", "type": { "size": 32, "type": "bytes_n" } }],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "name": "add_feed",
+      "params": [{ "name": "feed_mapping", "type": { "name": "FeedMapping", "type": "named" } }],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "doc": "Returns the maximum decimal precision across all registered feeds.\n\n**Deviation from SEP-40:** The standard requires `decimals` to be\nimmutable after deployment. This implementation does not uphold that\nguarantee: the value increases when a feed with higher precision is\nadded and may decrease when the feed that currently defines the\nmaximum is removed. The value is stable within a single transaction\n— it can only change through owner-gated admin calls (`add_feed`,\n`remove_feed`, `update_feed`). Integrators must not cache this value\nacross administrative operations.",
+      "name": "decimals",
+      "params": [],
+      "returns": "u32"
+    },
+    {
+      "name": "lastprice",
+      "params": [{ "name": "asset", "type": { "name": "Asset", "type": "named" } }],
+      "returns": { "inner": { "name": "Sep40PriceData", "type": "named" }, "type": "option" }
+    },
+    { "name": "resolution", "params": [], "returns": "u32" },
+    {
+      "name": "remove_feed",
+      "params": [{ "name": "feed", "type": "string" }],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "name": "update_feed",
+      "params": [{ "name": "feed_mapping", "type": { "name": "FeedMapping", "type": "named" } }],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "name": "change_owner",
+      "params": [{ "name": "new_owner", "type": "address" }],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "name": "__constructor",
+      "params": [
+        { "name": "owner", "type": "address" },
+        { "name": "base_asset", "type": { "name": "Asset", "type": "named" } },
+        {
+          "name": "feed_mappings",
+          "type": { "item": { "name": "FeedMapping", "type": "named" }, "type": "vec" }
+        },
+        { "name": "resolution", "type": "u32" }
+      ],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "doc": "**Deviation from SEP-40:** The standard states that `resolution` should\nnever change after deployment. This implementation intentionally allows\nthe owner to update it to accommodate evolving data-source update\nfrequencies. The value is stable within a single transaction — it can\nonly change through this owner-gated admin call. Integrators must not\ncache this value across administrative operations.",
+      "name": "set_resolution",
+      "params": [{ "name": "new_resolution", "type": "u32" }],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    {
+      "name": "accept_ownership",
+      "params": [],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    },
+    { "name": "extend_entries_ttl", "params": [], "returns": "void" },
+    {
+      "name": "cancel_ownership_transfer",
+      "params": [],
+      "returns": { "err": "error", "ok": "void", "type": "result" }
+    }
+  ],
+  "name": "RedStone SEP-40 Price Oracle",
+  "network": "mainnet",
+  "types": {
+    "Asset": {
+      "cases": [
+        { "fields": [{ "name": "_0", "type": "address" }], "name": "Stellar" },
+        { "fields": [{ "name": "_0", "type": "symbol" }], "name": "Other" }
+      ],
+      "doc": "Asset type",
+      "kind": "union",
+      "name": "Asset"
+    },
+    "FeedMapping": {
+      "fields": [
+        { "name": "asset", "type": { "name": "Asset", "type": "named" } },
+        { "name": "decimals", "type": { "inner": "u32", "type": "option" } },
+        { "name": "feed", "type": "string" }
+      ],
+      "kind": "struct",
+      "name": "FeedMapping"
+    },
+    "PriceData": {
+      "doc": "Price data for an asset at a specific timestamp",
+      "fields": [
+        { "name": "price", "type": "i128" },
+        { "name": "timestamp", "type": "u64" }
+      ],
+      "kind": "struct",
+      "name": "PriceData"
+    },
+    "StorageKey": {
+      "cases": [
+        { "fields": [], "name": "BaseAsset" },
+        { "fields": [], "name": "MaxDecimals" },
+        { "fields": [], "name": "Assets" },
+        { "fields": [], "name": "Resolution" },
+        { "fields": [{ "name": "_0", "type": "string" }], "name": "FeedToAsset" },
+        {
+          "fields": [{ "name": "_0", "type": { "name": "Asset", "type": "named" } }],
+          "name": "AssetToFeed"
+        },
+        { "fields": [{ "name": "_0", "type": "string" }], "name": "FeedDecimals" }
+      ],
+      "kind": "union",
+      "name": "StorageKey"
+    }
+  },
+  "version": "0.0.0",
+  "xdrEntries": [
+    "AAAAAAAAAAAAAAAEYmFzZQAAAAAAAAABAAAH0AAAAAVBc3NldAAAAA==",
+    "AAAAAQAAAAAAAAAAAAAAC0ZlZWRNYXBwaW5nAAAAAAMAAAAAAAAABWFzc2V0AAAAAAAH0AAAAAVBc3NldAAAAAAAAAAAAAAIZGVjaW1hbHMAAAPoAAAABAAAAAAAAAAEZmVlZAAAABA=",
+    "AAAAAAAAAAAAAAAFcHJpY2UAAAAAAAACAAAAAAAAAAVhc3NldAAAAAAAB9AAAAAFQXNzZXQAAAAAAAAAAAAACXRpbWVzdGFtcAAAAAAAAAYAAAABAAAD6AAAB9AAAAAOU2VwNDBQcmljZURhdGEAAA==",
+    "AAAAAAAAAAAAAAAGYXNzZXRzAAAAAAAAAAAAAQAAA+oAAAfQAAAABUFzc2V0AAAA",
+    "AAAAAAAAAAAAAAAGcHJpY2VzAAAAAAACAAAAAAAAAAVhc3NldAAAAAAAB9AAAAAFQXNzZXQAAAAAAAAAAAAAB3JlY29yZHMAAAAABAAAAAEAAAPoAAAD6gAAB9AAAAAOU2VwNDBQcmljZURhdGEAAA==",
+    "AAAAAAAAAAAAAAAHdXBncmFkZQAAAAABAAAAAAAAAA1uZXdfd2FzbV9oYXNoAAAAAAAD7gAAACAAAAABAAAD6QAAAAIAAAAD",
+    "AAAAAAAAAAAAAAAIYWRkX2ZlZWQAAAABAAAAAAAAAAxmZWVkX21hcHBpbmcAAAfQAAAAC0ZlZWRNYXBwaW5nAAAAAAEAAAPpAAAAAgAAAAM=",
+    "AAAAAAAAAj1SZXR1cm5zIHRoZSBtYXhpbXVtIGRlY2ltYWwgcHJlY2lzaW9uIGFjcm9zcyBhbGwgcmVnaXN0ZXJlZCBmZWVkcy4KCioqRGV2aWF0aW9uIGZyb20gU0VQLTQwOioqIFRoZSBzdGFuZGFyZCByZXF1aXJlcyBgZGVjaW1hbHNgIHRvIGJlCmltbXV0YWJsZSBhZnRlciBkZXBsb3ltZW50LiBUaGlzIGltcGxlbWVudGF0aW9uIGRvZXMgbm90IHVwaG9sZCB0aGF0Cmd1YXJhbnRlZTogdGhlIHZhbHVlIGluY3JlYXNlcyB3aGVuIGEgZmVlZCB3aXRoIGhpZ2hlciBwcmVjaXNpb24gaXMKYWRkZWQgYW5kIG1heSBkZWNyZWFzZSB3aGVuIHRoZSBmZWVkIHRoYXQgY3VycmVudGx5IGRlZmluZXMgdGhlCm1heGltdW0gaXMgcmVtb3ZlZC4gVGhlIHZhbHVlIGlzIHN0YWJsZSB3aXRoaW4gYSBzaW5nbGUgdHJhbnNhY3Rpb24K4oCUIGl0IGNhbiBvbmx5IGNoYW5nZSB0aHJvdWdoIG93bmVyLWdhdGVkIGFkbWluIGNhbGxzIChgYWRkX2ZlZWRgLApgcmVtb3ZlX2ZlZWRgLCBgdXBkYXRlX2ZlZWRgKS4gSW50ZWdyYXRvcnMgbXVzdCBub3QgY2FjaGUgdGhpcyB2YWx1ZQphY3Jvc3MgYWRtaW5pc3RyYXRpdmUgb3BlcmF0aW9ucy4AAAAAAAAIZGVjaW1hbHMAAAAAAAAAAQAAAAQ=",
+    "AAAAAAAAAAAAAAAJbGFzdHByaWNlAAAAAAAAAQAAAAAAAAAFYXNzZXQAAAAAAAfQAAAABUFzc2V0AAAAAAAAAQAAA+gAAAfQAAAADlNlcDQwUHJpY2VEYXRhAAA=",
+    "AAAAAAAAAAAAAAAKcmVzb2x1dGlvbgAAAAAAAAAAAAEAAAAE",
+    "AAAAAAAAAAAAAAALcmVtb3ZlX2ZlZWQAAAAAAQAAAAAAAAAEZmVlZAAAABAAAAABAAAD6QAAAAIAAAAD",
+    "AAAAAAAAAAAAAAALdXBkYXRlX2ZlZWQAAAAAAQAAAAAAAAAMZmVlZF9tYXBwaW5nAAAH0AAAAAtGZWVkTWFwcGluZwAAAAABAAAD6QAAAAIAAAAD",
+    "AAAAAAAAAAAAAAAMY2hhbmdlX293bmVyAAAAAQAAAAAAAAAJbmV3X293bmVyAAAAAAAAEwAAAAEAAAPpAAAAAgAAAAM=",
+    "AAAAAAAAAAAAAAANX19jb25zdHJ1Y3RvcgAAAAAAAAQAAAAAAAAABW93bmVyAAAAAAAAEwAAAAAAAAAKYmFzZV9hc3NldAAAAAAH0AAAAAVBc3NldAAAAAAAAAAAAAANZmVlZF9tYXBwaW5ncwAAAAAAA+oAAAfQAAAAC0ZlZWRNYXBwaW5nAAAAAAAAAAAKcmVzb2x1dGlvbgAAAAAABAAAAAEAAAPpAAAAAgAAAAM=",
+    "AAAAAAAAAZIqKkRldmlhdGlvbiBmcm9tIFNFUC00MDoqKiBUaGUgc3RhbmRhcmQgc3RhdGVzIHRoYXQgYHJlc29sdXRpb25gIHNob3VsZApuZXZlciBjaGFuZ2UgYWZ0ZXIgZGVwbG95bWVudC4gVGhpcyBpbXBsZW1lbnRhdGlvbiBpbnRlbnRpb25hbGx5IGFsbG93cwp0aGUgb3duZXIgdG8gdXBkYXRlIGl0IHRvIGFjY29tbW9kYXRlIGV2b2x2aW5nIGRhdGEtc291cmNlIHVwZGF0ZQpmcmVxdWVuY2llcy4gVGhlIHZhbHVlIGlzIHN0YWJsZSB3aXRoaW4gYSBzaW5nbGUgdHJhbnNhY3Rpb24g4oCUIGl0IGNhbgpvbmx5IGNoYW5nZSB0aHJvdWdoIHRoaXMgb3duZXItZ2F0ZWQgYWRtaW4gY2FsbC4gSW50ZWdyYXRvcnMgbXVzdCBub3QKY2FjaGUgdGhpcyB2YWx1ZSBhY3Jvc3MgYWRtaW5pc3RyYXRpdmUgb3BlcmF0aW9ucy4AAAAAAA5zZXRfcmVzb2x1dGlvbgAAAAAAAQAAAAAAAAAObmV3X3Jlc29sdXRpb24AAAAAAAQAAAABAAAD6QAAAAIAAAAD",
+    "AAAAAAAAAAAAAAAQYWNjZXB0X293bmVyc2hpcAAAAAAAAAABAAAD6QAAAAIAAAAD",
+    "AAAAAAAAAAAAAAASZXh0ZW5kX2VudHJpZXNfdHRsAAAAAAAAAAAAAA==",
+    "AAAAAAAAAAAAAAAZY2FuY2VsX293bmVyc2hpcF90cmFuc2ZlcgAAAAAAAAAAAAABAAAD6QAAAAIAAAAD",
+    "AAAAAgAAAAAAAAAAAAAAClN0b3JhZ2VLZXkAAAAAAAcAAAAAAAAAAAAAAAlCYXNlQXNzZXQAAAAAAAAAAAAAAAAAAAtNYXhEZWNpbWFscwAAAAAAAAAAAAAAAAZBc3NldHMAAAAAAAAAAAAAAAAAClJlc29sdXRpb24AAAAAAAEAAAAAAAAAC0ZlZWRUb0Fzc2V0AAAAAAEAAAAQAAAAAQAAAAAAAAALQXNzZXRUb0ZlZWQAAAAAAQAAB9AAAAAFQXNzZXQAAAAAAAABAAAAAAAAAAxGZWVkRGVjaW1hbHMAAAABAAAAEA==",
+    "AAAAAQAAAAAAAAAAAAAACVByaWNlRGF0YQAAAAAAAAMAAAAAAAAAEXBhY2thZ2VfdGltZXN0YW1wAAAAAAAABgAAAAAAAAAFcHJpY2UAAAAAAAAMAAAAAAAAAA93cml0ZV90aW1lc3RhbXAAAAAABg==",
+    "AAAAAgAAAApBc3NldCB0eXBlAAAAAAAAAAAABUFzc2V0AAAAAAAAAgAAAAEAAAAAAAAAB1N0ZWxsYXIAAAAAAQAAABMAAAABAAAAAAAAAAVPdGhlcgAAAAAAAAEAAAAR",
+    "AAAAAQAAAC9QcmljZSBkYXRhIGZvciBhbiBhc3NldCBhdCBhIHNwZWNpZmljIHRpbWVzdGFtcAAAAAAAAAAACVByaWNlRGF0YQAAAAAAAAIAAAAAAAAABXByaWNlAAAAAAAACwAAAAAAAAAJdGltZXN0YW1wAAAAAAAABg=="
+  ]
+}
