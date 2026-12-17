@@ -3,6 +3,7 @@ import {
   getOperatorStore,
   scoreOperatorView,
   stellarExpertTxUrl,
+  WORKER_DATA_IS_DEMO,
   WORKER_SCORE_CONFIG,
 } from "@/lib/workers";
 import { ScoreBadge } from "@/components/workers/ScoreBadge";
@@ -65,6 +66,27 @@ export default async function OperatorPage({ params }: { params: Promise<{ opera
         <Link href="/workers" style={backLink}>
           ← All operators
         </Link>
+
+        {WORKER_DATA_IS_DEMO && (
+          <div
+            role="note"
+            style={{
+              background: "var(--surface)",
+              border: "1px solid var(--border)",
+              padding: "14px 18px",
+              marginTop: "16px",
+              marginBottom: "16px",
+              maxWidth: "660px",
+              fontFamily: "var(--font-sans)",
+              fontSize: "13px",
+              color: "var(--muted)",
+              lineHeight: 1.5,
+            }}
+          >
+            <strong style={{ color: "#fff" }}>Sample data.</strong> These operators and verdicts are
+            generated for this demo; no real operator is registered yet.
+          </div>
+        )}
 
         {score.status === "insufficient_data" ? (
           <>

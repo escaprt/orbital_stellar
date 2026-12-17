@@ -1,6 +1,11 @@
 import Link from "next/link";
 import type { OperatorReputationScore as OperatorScore } from "@orbital-stellar/worker-core";
-import { getOperatorStore, scoreOperatorView, WORKER_SCORE_CONFIG } from "@/lib/workers";
+import {
+  getOperatorStore,
+  scoreOperatorView,
+  WORKER_DATA_IS_DEMO,
+  WORKER_SCORE_CONFIG,
+} from "@/lib/workers";
 import { ScoreBadge } from "@/components/workers/ScoreBadge";
 
 export const dynamic = "force-dynamic";
@@ -14,9 +19,9 @@ type ScoredRow = {
 
 const PAGE_INTRO =
   "Every worker operator ranked by their trigger-without-custody reliability score. " +
-  "The score is computed from chain-derived verdicts and version-stamped - see the " +
-  "worker reputation design. Operators with too little history are separated below, " +
-  "never ranked last with a default score.";
+  "The scoring formula is the same version-stamped formula used for chain-derived " +
+  "verdicts - see the worker reputation design - run here on sample data. Operators " +
+  "with too little history are separated below, never ranked last with a default score.";
 
 function MetricLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -97,12 +102,32 @@ export default async function WorkersPage() {
             fontSize: "15px",
             color: "var(--muted2)",
             lineHeight: 1.6,
-            marginBottom: "32px",
+            marginBottom: "20px",
             maxWidth: "680px",
           }}
         >
           {PAGE_INTRO}
         </p>
+
+        {WORKER_DATA_IS_DEMO && (
+          <div
+            role="note"
+            style={{
+              background: "var(--surface)",
+              border: "1px solid var(--border)",
+              padding: "14px 18px",
+              marginBottom: "28px",
+              maxWidth: "680px",
+              fontFamily: "var(--font-sans)",
+              fontSize: "13px",
+              color: "var(--muted2)",
+              lineHeight: 1.5,
+            }}
+          >
+            <strong style={{ color: "#fff" }}>Sample data.</strong> These operators and verdicts are
+            generated for this demo; no real operator is registered yet.
+          </div>
+        )}
 
         {/* Ranked operators */}
         <div

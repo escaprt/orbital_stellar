@@ -27,6 +27,12 @@ export type OperatorVerdict = Verdict & {
   label?: string;
 };
 
+/**
+ * Single source of truth for whether `/workers` and `/workers/[operator]`
+ * display seeded demo data rather than live chain-derived verdicts.
+ */
+export const WORKER_DATA_IS_DEMO = true;
+
 export const WORKER_SCORE_CONFIG: ScoreConfig = {
   formulaVersion: SCORE_FORMULA_VERSION,
   windowMs: 30 * 86_400_000,
