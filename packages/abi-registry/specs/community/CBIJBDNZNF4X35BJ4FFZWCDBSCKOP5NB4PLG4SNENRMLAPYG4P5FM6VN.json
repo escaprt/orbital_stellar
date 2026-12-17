@@ -1,0 +1,489 @@
+{
+  "contractId": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+  "description": "Solv Protocol SolvBTC SEP-41 token contract on Stellar mainnet, built from Solv's Stellar contract repository with protocol-specific minting and role administration.",
+  "events": [],
+  "functions": [
+    {
+      "name": "upgrade",
+      "params": [
+        { "name": "new_wasm_hash", "type": { "size": 32, "type": "bytes_n" } },
+        { "name": "operator", "type": "address" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "__constructor",
+      "params": [
+        { "name": "admin", "type": "address" },
+        { "name": "minter_manager", "type": "address" },
+        { "name": "blacklist_manager", "type": "address" },
+        { "name": "name", "type": "string" },
+        { "name": "symbol", "type": "string" },
+        { "name": "decimals", "type": "u32" }
+      ],
+      "returns": "void"
+    },
+    { "name": "paused", "params": [], "returns": "bool" },
+    { "name": "pause", "params": [{ "name": "from", "type": "address" }], "returns": "void" },
+    { "name": "unpause", "params": [{ "name": "from", "type": "address" }], "returns": "void" },
+    {
+      "name": "transfer",
+      "params": [
+        { "name": "from", "type": "address" },
+        { "name": "to", "type": "address" },
+        { "name": "amount", "type": "i128" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "transfer_from",
+      "params": [
+        { "name": "spender", "type": "address" },
+        { "name": "from", "type": "address" },
+        { "name": "to", "type": "address" },
+        { "name": "amount", "type": "i128" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "approve",
+      "params": [
+        { "name": "owner", "type": "address" },
+        { "name": "spender", "type": "address" },
+        { "name": "amount", "type": "i128" },
+        { "name": "live_until_ledger", "type": "u32" }
+      ],
+      "returns": "void"
+    },
+    { "name": "total_supply", "params": [], "returns": "i128" },
+    { "name": "balance", "params": [{ "name": "account", "type": "address" }], "returns": "i128" },
+    {
+      "name": "allowance",
+      "params": [
+        { "name": "owner", "type": "address" },
+        { "name": "spender", "type": "address" }
+      ],
+      "returns": "i128"
+    },
+    { "name": "decimals", "params": [], "returns": "u32" },
+    { "name": "name", "params": [], "returns": "string" },
+    { "name": "symbol", "params": [], "returns": "string" },
+    {
+      "name": "burn",
+      "params": [
+        { "name": "from", "type": "address" },
+        { "name": "amount", "type": "i128" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "burn_from",
+      "params": [
+        { "name": "spender", "type": "address" },
+        { "name": "from", "type": "address" },
+        { "name": "amount", "type": "i128" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "mint_from",
+      "params": [
+        { "name": "from", "type": "address" },
+        { "name": "to", "type": "address" },
+        { "name": "amount", "type": "i128" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "add_to_blacklist",
+      "params": [
+        { "name": "from", "type": "address" },
+        { "name": "address", "type": "address" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "remove_from_blacklist",
+      "params": [
+        { "name": "from", "type": "address" },
+        { "name": "address", "type": "address" }
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "is_blacklisted",
+      "params": [{ "name": "address", "type": "address" }],
+      "returns": "bool"
+    },
+    {
+      "name": "burn_blacklisted_tokens_by_admin",
+      "params": [{ "name": "address", "type": "address" }],
+      "returns": "void"
+    },
+    {
+      "name": "add_minter_by_manager",
+      "params": [{ "name": "minter", "type": "address" }],
+      "returns": "void"
+    },
+    {
+      "name": "remove_minter_by_manager",
+      "params": [{ "name": "minter", "type": "address" }],
+      "returns": "void"
+    },
+    { "name": "get_minters", "params": [], "returns": { "item": "address", "type": "vec" } },
+    {
+      "name": "is_minter",
+      "params": [{ "name": "address", "type": "address" }],
+      "returns": "bool"
+    },
+    {
+      "doc": "Set blacklist manager to a new address (owner only)",
+      "name": "set_blacklist_manager",
+      "params": [{ "name": "new_manager", "type": "address" }],
+      "returns": "void"
+    },
+    {
+      "doc": "Set minter manager to a new address (owner only)",
+      "name": "set_minter_manager",
+      "params": [{ "name": "new_manager", "type": "address" }],
+      "returns": "void"
+    },
+    {
+      "doc": "Check if an address is the blacklist manager",
+      "name": "is_blacklist_manager",
+      "params": [{ "name": "address", "type": "address" }],
+      "returns": "bool"
+    },
+    {
+      "doc": "Get the current blacklist manager address",
+      "name": "get_blacklist_manager",
+      "params": [],
+      "returns": "address"
+    },
+    {
+      "doc": "Check if an address is the minter manager",
+      "name": "is_minter_manager",
+      "params": [{ "name": "address", "type": "address" }],
+      "returns": "bool"
+    },
+    {
+      "doc": "Get the current minter manager address",
+      "name": "get_minter_manager",
+      "params": [],
+      "returns": "address"
+    },
+    {
+      "doc": "Get the current admin address",
+      "name": "get_admin",
+      "params": [],
+      "returns": "address"
+    },
+    { "name": "get_owner", "params": [], "returns": { "inner": "address", "type": "option" } },
+    {
+      "name": "transfer_ownership",
+      "params": [
+        { "name": "new_owner", "type": "address" },
+        { "name": "live_until_ledger", "type": "u32" }
+      ],
+      "returns": "void"
+    },
+    { "name": "accept_ownership", "params": [], "returns": "void" },
+    { "name": "renounce_ownership", "params": [], "returns": "void" }
+  ],
+  "name": "Solv Protocol SolvBTC Token",
+  "network": "mainnet",
+  "types": {
+    "AllowListStorageKey": {
+      "cases": [
+        {
+          "doc": "Stores the allowed status of an account",
+          "fields": [{ "name": "_0", "type": "address" }],
+          "name": "Allowed"
+        }
+      ],
+      "doc": "Storage keys for the data associated with the allowlist extension",
+      "kind": "union",
+      "name": "AllowListStorageKey"
+    },
+    "AllowanceData": {
+      "doc": "Storage container for the amount of tokens for which an allowance is granted\nand the ledger number at which this allowance expires.",
+      "fields": [
+        { "name": "amount", "type": "i128" },
+        { "name": "live_until_ledger", "type": "u32" }
+      ],
+      "kind": "struct",
+      "name": "AllowanceData"
+    },
+    "AllowanceKey": {
+      "doc": "Storage key that maps to [`AllowanceData`]",
+      "fields": [
+        { "name": "owner", "type": "address" },
+        { "name": "spender", "type": "address" }
+      ],
+      "kind": "struct",
+      "name": "AllowanceKey"
+    },
+    "BlockListStorageKey": {
+      "cases": [
+        {
+          "doc": "Stores the blocked status of an account",
+          "fields": [{ "name": "_0", "type": "address" }],
+          "name": "Blocked"
+        }
+      ],
+      "doc": "Storage keys for the data associated with the blocklist extension",
+      "kind": "union",
+      "name": "BlockListStorageKey"
+    },
+    "DataKey": {
+      "cases": [
+        { "fields": [], "name": "Minters" },
+        { "fields": [{ "name": "_0", "type": "address" }], "name": "BlackListAddress" },
+        { "fields": [], "name": "BlacklistManager" },
+        { "fields": [], "name": "MinterManager" }
+      ],
+      "kind": "union",
+      "name": "DataKey"
+    },
+    "FungibleTokenError": {
+      "kind": "enum",
+      "name": "FungibleTokenError",
+      "variants": [
+        {
+          "discriminant": 100,
+          "doc": "Indicates an error related to the current balance of account from which\ntokens are expected to be transferred.",
+          "name": "InsufficientBalance"
+        },
+        {
+          "discriminant": 101,
+          "doc": "Indicates a failure with the allowance mechanism when a given spender\ndoesn't have enough allowance.",
+          "name": "InsufficientAllowance"
+        },
+        {
+          "discriminant": 102,
+          "doc": "Indicates an invalid value for `live_until_ledger` when setting an\nallowance.",
+          "name": "InvalidLiveUntilLedger"
+        },
+        {
+          "discriminant": 103,
+          "doc": "Indicates an error when an input that must be >= 0",
+          "name": "LessThanZero"
+        },
+        {
+          "discriminant": 104,
+          "doc": "Indicates overflow when adding two values",
+          "name": "MathOverflow"
+        },
+        {
+          "discriminant": 105,
+          "doc": "Indicates access to uninitialized metadata",
+          "name": "UnsetMetadata"
+        },
+        {
+          "discriminant": 106,
+          "doc": "Indicates that the operation would have caused `total_supply` to exceed\nthe `cap`.",
+          "name": "ExceededCap"
+        },
+        {
+          "discriminant": 107,
+          "doc": "Indicates the supplied `cap` is not a valid cap value.",
+          "name": "InvalidCap"
+        },
+        { "discriminant": 108, "doc": "Indicates the Cap was not set.", "name": "CapNotSet" },
+        {
+          "discriminant": 109,
+          "doc": "Indicates the SAC address was not set.",
+          "name": "SACNotSet"
+        },
+        {
+          "discriminant": 110,
+          "doc": "Indicates a SAC address different than expected.",
+          "name": "SACAddressMismatch"
+        },
+        {
+          "discriminant": 111,
+          "doc": "Indicates a missing function parameter in the SAC contract context.",
+          "name": "SACMissingFnParam"
+        },
+        {
+          "discriminant": 112,
+          "doc": "Indicates an invalid function parameter in the SAC contract context.",
+          "name": "SACInvalidFnParam"
+        },
+        {
+          "discriminant": 113,
+          "doc": "The user is not allowed to perform this operation",
+          "name": "UserNotAllowed"
+        },
+        {
+          "discriminant": 114,
+          "doc": "The user is blocked and cannot perform this operation",
+          "name": "UserBlocked"
+        }
+      ]
+    },
+    "Metadata": {
+      "doc": "Storage container for token metadata",
+      "fields": [
+        { "name": "decimals", "type": "u32" },
+        { "name": "name", "type": "string" },
+        { "name": "symbol", "type": "string" }
+      ],
+      "kind": "struct",
+      "name": "Metadata"
+    },
+    "OwnableError": {
+      "kind": "enum",
+      "name": "OwnableError",
+      "variants": [
+        { "discriminant": 1220, "name": "OwnerNotSet" },
+        { "discriminant": 1221, "name": "TransferInProgress" },
+        { "discriminant": 1222, "name": "OwnerAlreadySet" }
+      ]
+    },
+    "OwnableStorageKey": {
+      "cases": [
+        { "fields": [], "name": "Owner" },
+        { "fields": [], "name": "PendingOwner" }
+      ],
+      "doc": "Storage keys for `Ownable` utility.",
+      "kind": "union",
+      "name": "OwnableStorageKey"
+    },
+    "PausableError": {
+      "kind": "enum",
+      "name": "PausableError",
+      "variants": [
+        {
+          "discriminant": 1000,
+          "doc": "The operation failed because the contract is paused.",
+          "name": "EnforcedPause"
+        },
+        {
+          "discriminant": 1001,
+          "doc": "The operation failed because the contract is not paused.",
+          "name": "ExpectedPause"
+        }
+      ]
+    },
+    "PausableStorageKey": {
+      "cases": [
+        {
+          "doc": "Indicates whether the contract is in paused state.",
+          "fields": [],
+          "name": "Paused"
+        }
+      ],
+      "doc": "Storage key for the pausable state",
+      "kind": "union",
+      "name": "PausableStorageKey"
+    },
+    "SACAdminGenericDataKey": {
+      "cases": [{ "fields": [], "name": "Sac" }],
+      "doc": "Storage key for accessing the SAC address",
+      "kind": "union",
+      "name": "SACAdminGenericDataKey"
+    },
+    "SACAdminWrapperDataKey": {
+      "cases": [{ "fields": [], "name": "Sac" }],
+      "doc": "Storage key for accessing the SAC address",
+      "kind": "union",
+      "name": "SACAdminWrapperDataKey"
+    },
+    "StorageKey": {
+      "cases": [
+        { "fields": [], "name": "TotalSupply" },
+        { "fields": [{ "name": "_0", "type": "address" }], "name": "Balance" },
+        {
+          "fields": [{ "name": "_0", "type": { "name": "AllowanceKey", "type": "named" } }],
+          "name": "Allowance"
+        }
+      ],
+      "doc": "Storage keys for the data associated with `FungibleToken`",
+      "kind": "union",
+      "name": "StorageKey"
+    },
+    "TokenError": {
+      "kind": "enum",
+      "name": "TokenError",
+      "variants": [
+        { "discriminant": 150, "name": "Unauthorized" },
+        { "discriminant": 151, "name": "Paused" },
+        { "discriminant": 152, "name": "InsufficientBalance" },
+        { "discriminant": 153, "name": "InvalidArgument" },
+        { "discriminant": 154, "name": "InvalidAddress" },
+        { "discriminant": 155, "name": "InvalidAmount" },
+        { "discriminant": 156, "name": "AddressBlacklisted" },
+        { "discriminant": 157, "name": "TooManyMinters" },
+        { "discriminant": 158, "name": "MinterNotFound" },
+        { "discriminant": 159, "name": "MinterAlreadyExists" }
+      ]
+    },
+    "UpgradeableError": {
+      "kind": "enum",
+      "name": "UpgradeableError",
+      "variants": [
+        {
+          "discriminant": 1100,
+          "doc": "When migration is attempted but not allowed due to upgrade state.",
+          "name": "MigrationNotAllowed"
+        }
+      ]
+    }
+  },
+  "version": "0.0.0",
+  "xdrEntries": [
+    "AAAAAgAAAAAAAAAAAAAAB0RhdGFLZXkAAAAABAAAAAAAAAAAAAAAB01pbnRlcnMAAAAAAQAAAAAAAAAQQmxhY2tMaXN0QWRkcmVzcwAAAAEAAAATAAAAAAAAAAAAAAAQQmxhY2tsaXN0TWFuYWdlcgAAAAAAAAAAAAAADU1pbnRlck1hbmFnZXIAAAA=",
+    "AAAABAAAAAAAAAAAAAAAClRva2VuRXJyb3IAAAAAAAoAAAAAAAAADFVuYXV0aG9yaXplZAAAAJYAAAAAAAAABlBhdXNlZAAAAAAAlwAAAAAAAAATSW5zdWZmaWNpZW50QmFsYW5jZQAAAACYAAAAAAAAAA9JbnZhbGlkQXJndW1lbnQAAAAAmQAAAAAAAAAOSW52YWxpZEFkZHJlc3MAAAAAAJoAAAAAAAAADUludmFsaWRBbW91bnQAAAAAAACbAAAAAAAAABJBZGRyZXNzQmxhY2tsaXN0ZWQAAAAAAJwAAAAAAAAADlRvb01hbnlNaW50ZXJzAAAAAACdAAAAAAAAAA5NaW50ZXJOb3RGb3VuZAAAAAAAngAAAAAAAAATTWludGVyQWxyZWFkeUV4aXN0cwAAAACf",
+    "AAAAAAAAAAAAAAAHdXBncmFkZQAAAAACAAAAAAAAAA1uZXdfd2FzbV9oYXNoAAAAAAAD7gAAACAAAAAAAAAACG9wZXJhdG9yAAAAEwAAAAA=",
+    "AAAAAAAAAAAAAAANX19jb25zdHJ1Y3RvcgAAAAAAAAYAAAAAAAAABWFkbWluAAAAAAAAEwAAAAAAAAAObWludGVyX21hbmFnZXIAAAAAABMAAAAAAAAAEWJsYWNrbGlzdF9tYW5hZ2VyAAAAAAAAEwAAAAAAAAAEbmFtZQAAABAAAAAAAAAABnN5bWJvbAAAAAAAEAAAAAAAAAAIZGVjaW1hbHMAAAAEAAAAAA==",
+    "AAAAAAAAAAAAAAAGcGF1c2VkAAAAAAAAAAAAAQAAAAE=",
+    "AAAAAAAAAAAAAAAFcGF1c2UAAAAAAAABAAAAAAAAAARmcm9tAAAAEwAAAAA=",
+    "AAAAAAAAAAAAAAAHdW5wYXVzZQAAAAABAAAAAAAAAARmcm9tAAAAEwAAAAA=",
+    "AAAAAAAAAAAAAAAIdHJhbnNmZXIAAAADAAAAAAAAAARmcm9tAAAAEwAAAAAAAAACdG8AAAAAABMAAAAAAAAABmFtb3VudAAAAAAACwAAAAA=",
+    "AAAAAAAAAAAAAAANdHJhbnNmZXJfZnJvbQAAAAAAAAQAAAAAAAAAB3NwZW5kZXIAAAAAEwAAAAAAAAAEZnJvbQAAABMAAAAAAAAAAnRvAAAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAA",
+    "AAAAAAAAAAAAAAAHYXBwcm92ZQAAAAAEAAAAAAAAAAVvd25lcgAAAAAAABMAAAAAAAAAB3NwZW5kZXIAAAAAEwAAAAAAAAAGYW1vdW50AAAAAAALAAAAAAAAABFsaXZlX3VudGlsX2xlZGdlcgAAAAAAAAQAAAAA",
+    "AAAAAAAAAAAAAAAMdG90YWxfc3VwcGx5AAAAAAAAAAEAAAAL",
+    "AAAAAAAAAAAAAAAHYmFsYW5jZQAAAAABAAAAAAAAAAdhY2NvdW50AAAAABMAAAABAAAACw==",
+    "AAAAAAAAAAAAAAAJYWxsb3dhbmNlAAAAAAAAAgAAAAAAAAAFb3duZXIAAAAAAAATAAAAAAAAAAdzcGVuZGVyAAAAABMAAAABAAAACw==",
+    "AAAAAAAAAAAAAAAIZGVjaW1hbHMAAAAAAAAAAQAAAAQ=",
+    "AAAAAAAAAAAAAAAEbmFtZQAAAAAAAAABAAAAEA==",
+    "AAAAAAAAAAAAAAAGc3ltYm9sAAAAAAAAAAAAAQAAABA=",
+    "AAAAAAAAAAAAAAAEYnVybgAAAAIAAAAAAAAABGZyb20AAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAA",
+    "AAAAAAAAAAAAAAAJYnVybl9mcm9tAAAAAAAAAwAAAAAAAAAHc3BlbmRlcgAAAAATAAAAAAAAAARmcm9tAAAAEwAAAAAAAAAGYW1vdW50AAAAAAALAAAAAA==",
+    "AAAAAAAAAAAAAAAJbWludF9mcm9tAAAAAAAAAwAAAAAAAAAEZnJvbQAAABMAAAAAAAAAAnRvAAAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAA",
+    "AAAAAAAAAAAAAAAQYWRkX3RvX2JsYWNrbGlzdAAAAAIAAAAAAAAABGZyb20AAAATAAAAAAAAAAdhZGRyZXNzAAAAABMAAAAA",
+    "AAAAAAAAAAAAAAAVcmVtb3ZlX2Zyb21fYmxhY2tsaXN0AAAAAAAAAgAAAAAAAAAEZnJvbQAAABMAAAAAAAAAB2FkZHJlc3MAAAAAEwAAAAA=",
+    "AAAAAAAAAAAAAAAOaXNfYmxhY2tsaXN0ZWQAAAAAAAEAAAAAAAAAB2FkZHJlc3MAAAAAEwAAAAEAAAAB",
+    "AAAAAAAAAAAAAAAgYnVybl9ibGFja2xpc3RlZF90b2tlbnNfYnlfYWRtaW4AAAABAAAAAAAAAAdhZGRyZXNzAAAAABMAAAAA",
+    "AAAAAAAAAAAAAAAVYWRkX21pbnRlcl9ieV9tYW5hZ2VyAAAAAAAAAQAAAAAAAAAGbWludGVyAAAAAAATAAAAAA==",
+    "AAAAAAAAAAAAAAAYcmVtb3ZlX21pbnRlcl9ieV9tYW5hZ2VyAAAAAQAAAAAAAAAGbWludGVyAAAAAAATAAAAAA==",
+    "AAAAAAAAAAAAAAALZ2V0X21pbnRlcnMAAAAAAAAAAAEAAAPqAAAAEw==",
+    "AAAAAAAAAAAAAAAJaXNfbWludGVyAAAAAAAAAQAAAAAAAAAHYWRkcmVzcwAAAAATAAAAAQAAAAE=",
+    "AAAAAAAAADNTZXQgYmxhY2tsaXN0IG1hbmFnZXIgdG8gYSBuZXcgYWRkcmVzcyAob3duZXIgb25seSkAAAAAFXNldF9ibGFja2xpc3RfbWFuYWdlcgAAAAAAAAEAAAAAAAAAC25ld19tYW5hZ2VyAAAAABMAAAAA",
+    "AAAAAAAAADBTZXQgbWludGVyIG1hbmFnZXIgdG8gYSBuZXcgYWRkcmVzcyAob3duZXIgb25seSkAAAASc2V0X21pbnRlcl9tYW5hZ2VyAAAAAAABAAAAAAAAAAtuZXdfbWFuYWdlcgAAAAATAAAAAA==",
+    "AAAAAAAAACxDaGVjayBpZiBhbiBhZGRyZXNzIGlzIHRoZSBibGFja2xpc3QgbWFuYWdlcgAAABRpc19ibGFja2xpc3RfbWFuYWdlcgAAAAEAAAAAAAAAB2FkZHJlc3MAAAAAEwAAAAEAAAAB",
+    "AAAAAAAAAClHZXQgdGhlIGN1cnJlbnQgYmxhY2tsaXN0IG1hbmFnZXIgYWRkcmVzcwAAAAAAABVnZXRfYmxhY2tsaXN0X21hbmFnZXIAAAAAAAAAAAAAAQAAABM=",
+    "AAAAAAAAAClDaGVjayBpZiBhbiBhZGRyZXNzIGlzIHRoZSBtaW50ZXIgbWFuYWdlcgAAAAAAABFpc19taW50ZXJfbWFuYWdlcgAAAAAAAAEAAAAAAAAAB2FkZHJlc3MAAAAAEwAAAAEAAAAB",
+    "AAAAAAAAACZHZXQgdGhlIGN1cnJlbnQgbWludGVyIG1hbmFnZXIgYWRkcmVzcwAAAAAAEmdldF9taW50ZXJfbWFuYWdlcgAAAAAAAAAAAAEAAAAT",
+    "AAAAAAAAAB1HZXQgdGhlIGN1cnJlbnQgYWRtaW4gYWRkcmVzcwAAAAAAAAlnZXRfYWRtaW4AAAAAAAAAAAAAAQAAABM=",
+    "AAAAAAAAAAAAAAAJZ2V0X293bmVyAAAAAAAAAAAAAAEAAAPoAAAAEw==",
+    "AAAAAAAAAAAAAAASdHJhbnNmZXJfb3duZXJzaGlwAAAAAAACAAAAAAAAAAluZXdfb3duZXIAAAAAAAATAAAAAAAAABFsaXZlX3VudGlsX2xlZGdlcgAAAAAAAAQAAAAA",
+    "AAAAAAAAAAAAAAAQYWNjZXB0X293bmVyc2hpcAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAScmVub3VuY2Vfb3duZXJzaGlwAAAAAAAAAAAAAA==",
+    "AAAAAgAAAEFTdG9yYWdlIGtleXMgZm9yIHRoZSBkYXRhIGFzc29jaWF0ZWQgd2l0aCB0aGUgYWxsb3dsaXN0IGV4dGVuc2lvbgAAAAAAAAAAAAATQWxsb3dMaXN0U3RvcmFnZUtleQAAAAABAAAAAQAAACdTdG9yZXMgdGhlIGFsbG93ZWQgc3RhdHVzIG9mIGFuIGFjY291bnQAAAAAB0FsbG93ZWQAAAAAAQAAABM=",
+    "AAAAAgAAAEFTdG9yYWdlIGtleXMgZm9yIHRoZSBkYXRhIGFzc29jaWF0ZWQgd2l0aCB0aGUgYmxvY2tsaXN0IGV4dGVuc2lvbgAAAAAAAAAAAAATQmxvY2tMaXN0U3RvcmFnZUtleQAAAAABAAAAAQAAACdTdG9yZXMgdGhlIGJsb2NrZWQgc3RhdHVzIG9mIGFuIGFjY291bnQAAAAAB0Jsb2NrZWQAAAAAAQAAABM=",
+    "AAAABAAAAAAAAAAAAAAAEkZ1bmdpYmxlVG9rZW5FcnJvcgAAAAAADwAAAG5JbmRpY2F0ZXMgYW4gZXJyb3IgcmVsYXRlZCB0byB0aGUgY3VycmVudCBiYWxhbmNlIG9mIGFjY291bnQgZnJvbSB3aGljaAp0b2tlbnMgYXJlIGV4cGVjdGVkIHRvIGJlIHRyYW5zZmVycmVkLgAAAAAAE0luc3VmZmljaWVudEJhbGFuY2UAAAAAZAAAAGRJbmRpY2F0ZXMgYSBmYWlsdXJlIHdpdGggdGhlIGFsbG93YW5jZSBtZWNoYW5pc20gd2hlbiBhIGdpdmVuIHNwZW5kZXIKZG9lc24ndCBoYXZlIGVub3VnaCBhbGxvd2FuY2UuAAAAFUluc3VmZmljaWVudEFsbG93YW5jZQAAAAAAAGUAAABNSW5kaWNhdGVzIGFuIGludmFsaWQgdmFsdWUgZm9yIGBsaXZlX3VudGlsX2xlZGdlcmAgd2hlbiBzZXR0aW5nIGFuCmFsbG93YW5jZS4AAAAAAAAWSW52YWxpZExpdmVVbnRpbExlZGdlcgAAAAAAZgAAADJJbmRpY2F0ZXMgYW4gZXJyb3Igd2hlbiBhbiBpbnB1dCB0aGF0IG11c3QgYmUgPj0gMAAAAAAADExlc3NUaGFuWmVybwAAAGcAAAApSW5kaWNhdGVzIG92ZXJmbG93IHdoZW4gYWRkaW5nIHR3byB2YWx1ZXMAAAAAAAAMTWF0aE92ZXJmbG93AAAAaAAAACpJbmRpY2F0ZXMgYWNjZXNzIHRvIHVuaW5pdGlhbGl6ZWQgbWV0YWRhdGEAAAAAAA1VbnNldE1ldGFkYXRhAAAAAAAAaQAAAFJJbmRpY2F0ZXMgdGhhdCB0aGUgb3BlcmF0aW9uIHdvdWxkIGhhdmUgY2F1c2VkIGB0b3RhbF9zdXBwbHlgIHRvIGV4Y2VlZAp0aGUgYGNhcGAuAAAAAAALRXhjZWVkZWRDYXAAAAAAagAAADZJbmRpY2F0ZXMgdGhlIHN1cHBsaWVkIGBjYXBgIGlzIG5vdCBhIHZhbGlkIGNhcCB2YWx1ZS4AAAAAAApJbnZhbGlkQ2FwAAAAAABrAAAAHkluZGljYXRlcyB0aGUgQ2FwIHdhcyBub3Qgc2V0LgAAAAAACUNhcE5vdFNldAAAAAAAAGwAAAAmSW5kaWNhdGVzIHRoZSBTQUMgYWRkcmVzcyB3YXMgbm90IHNldC4AAAAAAAlTQUNOb3RTZXQAAAAAAABtAAAAMEluZGljYXRlcyBhIFNBQyBhZGRyZXNzIGRpZmZlcmVudCB0aGFuIGV4cGVjdGVkLgAAABJTQUNBZGRyZXNzTWlzbWF0Y2gAAAAAAG4AAABDSW5kaWNhdGVzIGEgbWlzc2luZyBmdW5jdGlvbiBwYXJhbWV0ZXIgaW4gdGhlIFNBQyBjb250cmFjdCBjb250ZXh0LgAAAAARU0FDTWlzc2luZ0ZuUGFyYW0AAAAAAABvAAAAREluZGljYXRlcyBhbiBpbnZhbGlkIGZ1bmN0aW9uIHBhcmFtZXRlciBpbiB0aGUgU0FDIGNvbnRyYWN0IGNvbnRleHQuAAAAEVNBQ0ludmFsaWRGblBhcmFtAAAAAAAAcAAAADFUaGUgdXNlciBpcyBub3QgYWxsb3dlZCB0byBwZXJmb3JtIHRoaXMgb3BlcmF0aW9uAAAAAAAADlVzZXJOb3RBbGxvd2VkAAAAAABxAAAANVRoZSB1c2VyIGlzIGJsb2NrZWQgYW5kIGNhbm5vdCBwZXJmb3JtIHRoaXMgb3BlcmF0aW9uAAAAAAAAC1VzZXJCbG9ja2VkAAAAAHI=",
+    "AAAAAQAAACpTdG9yYWdlIGtleSB0aGF0IG1hcHMgdG8gW2BBbGxvd2FuY2VEYXRhYF0AAAAAAAAAAAAMQWxsb3dhbmNlS2V5AAAAAgAAAAAAAAAFb3duZXIAAAAAAAATAAAAAAAAAAdzcGVuZGVyAAAAABM=",
+    "AAAAAQAAAINTdG9yYWdlIGNvbnRhaW5lciBmb3IgdGhlIGFtb3VudCBvZiB0b2tlbnMgZm9yIHdoaWNoIGFuIGFsbG93YW5jZSBpcyBncmFudGVkCmFuZCB0aGUgbGVkZ2VyIG51bWJlciBhdCB3aGljaCB0aGlzIGFsbG93YW5jZSBleHBpcmVzLgAAAAAAAAAADUFsbG93YW5jZURhdGEAAAAAAAACAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAEWxpdmVfdW50aWxfbGVkZ2VyAAAAAAAABA==",
+    "AAAAAgAAADlTdG9yYWdlIGtleXMgZm9yIHRoZSBkYXRhIGFzc29jaWF0ZWQgd2l0aCBgRnVuZ2libGVUb2tlbmAAAAAAAAAAAAAAClN0b3JhZ2VLZXkAAAAAAAMAAAAAAAAAAAAAAAtUb3RhbFN1cHBseQAAAAABAAAAAAAAAAdCYWxhbmNlAAAAAAEAAAATAAAAAQAAAAAAAAAJQWxsb3dhbmNlAAAAAAAAAQAAB9AAAAAMQWxsb3dhbmNlS2V5",
+    "AAAAAQAAACRTdG9yYWdlIGNvbnRhaW5lciBmb3IgdG9rZW4gbWV0YWRhdGEAAAAAAAAACE1ldGFkYXRhAAAAAwAAAAAAAAAIZGVjaW1hbHMAAAAEAAAAAAAAAARuYW1lAAAAEAAAAAAAAAAGc3ltYm9sAAAAAAAQ",
+    "AAAAAgAAAClTdG9yYWdlIGtleSBmb3IgYWNjZXNzaW5nIHRoZSBTQUMgYWRkcmVzcwAAAAAAAAAAAAAWU0FDQWRtaW5HZW5lcmljRGF0YUtleQAAAAAAAQAAAAAAAAAAAAAAA1NhYwA=",
+    "AAAAAgAAAClTdG9yYWdlIGtleSBmb3IgYWNjZXNzaW5nIHRoZSBTQUMgYWRkcmVzcwAAAAAAAAAAAAAWU0FDQWRtaW5XcmFwcGVyRGF0YUtleQAAAAAAAQAAAAAAAAAAAAAAA1NhYwA=",
+    "AAAABAAAAAAAAAAAAAAADE93bmFibGVFcnJvcgAAAAMAAAAAAAAAC093bmVyTm90U2V0AAAABMQAAAAAAAAAElRyYW5zZmVySW5Qcm9ncmVzcwAAAAAExQAAAAAAAAAPT3duZXJBbHJlYWR5U2V0AAAABMY=",
+    "AAAAAgAAACNTdG9yYWdlIGtleXMgZm9yIGBPd25hYmxlYCB1dGlsaXR5LgAAAAAAAAAAEU93bmFibGVTdG9yYWdlS2V5AAAAAAAAAgAAAAAAAAAAAAAABU93bmVyAAAAAAAAAAAAAAAAAAAMUGVuZGluZ093bmVy",
+    "AAAABAAAAAAAAAAAAAAADVBhdXNhYmxlRXJyb3IAAAAAAAACAAAANFRoZSBvcGVyYXRpb24gZmFpbGVkIGJlY2F1c2UgdGhlIGNvbnRyYWN0IGlzIHBhdXNlZC4AAAANRW5mb3JjZWRQYXVzZQAAAAAAA+gAAAA4VGhlIG9wZXJhdGlvbiBmYWlsZWQgYmVjYXVzZSB0aGUgY29udHJhY3QgaXMgbm90IHBhdXNlZC4AAAANRXhwZWN0ZWRQYXVzZQAAAAAAA+k=",
+    "AAAAAgAAACJTdG9yYWdlIGtleSBmb3IgdGhlIHBhdXNhYmxlIHN0YXRlAAAAAAAAAAAAElBhdXNhYmxlU3RvcmFnZUtleQAAAAAAAQAAAAAAAAAySW5kaWNhdGVzIHdoZXRoZXIgdGhlIGNvbnRyYWN0IGlzIGluIHBhdXNlZCBzdGF0ZS4AAAAAAAZQYXVzZWQAAA==",
+    "AAAABAAAAAAAAAAAAAAAEFVwZ3JhZGVhYmxlRXJyb3IAAAABAAAAQVdoZW4gbWlncmF0aW9uIGlzIGF0dGVtcHRlZCBidXQgbm90IGFsbG93ZWQgZHVlIHRvIHVwZ3JhZGUgc3RhdGUuAAAAAAAAE01pZ3JhdGlvbk5vdEFsbG93ZWQAAAAETA=="
+  ]
+}
