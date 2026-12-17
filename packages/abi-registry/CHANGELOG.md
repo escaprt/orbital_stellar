@@ -8,6 +8,7 @@
 - `verifyAttestation` now enforces `expiresAt` (a missing or unparseable value is not treated as "never expires"; pass `checkExpiry: false` to opt out), and failures carry a stable `code` alongside `reason`.
 
 ### Added
+- `projectTaxonomyParameters(entry, event)`: projects a matched `TaxonomyEntry`'s declared `parameters` from raw base64 XDR `topics` and `data` into named decoded values (supporting map keys and numeric vec indices in `path`), never throwing (#1506).
 - `detectSepInterfaces(spec)`: reads SEP-41 conformance off a spec's function signatures, so `interface`-scoped taxonomy entries can match (#909).
 - `OnChainAbiRegistryClient.listRegisteredContracts()` lists the contracts that have published a spec to the registry, by scanning its `SpecPublished` events over a bounded ledger window (`DEFAULT_LOOKBACK_LEDGERS`, about 24h). It keeps the latest publication per contract and filters by publisher. Results only cover what the RPC still retains.
 - **Attestation policy** - `resolveAttestations`/`resolveAttestationsWithDeployer` rank a contract's attestations by trust tier (`deployer` > `third-party` > `unbound`), follow `supersedes` chains (same attester only), drop expired and wrong-contract or wrong-version claims, and flag conflicting events. `attestationHash`, `classifyAttester`, `meetsMinimumTrust` are exported alongside.
